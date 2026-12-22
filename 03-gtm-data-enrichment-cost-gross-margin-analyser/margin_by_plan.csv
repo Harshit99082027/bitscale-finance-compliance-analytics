@@ -1,0 +1,4 @@
+plan,jobs,records,matched_records,revenue_usd,provider_cost_usd,infra_cost_usd,gross_profit_usd,gross_margin_pct,revenue_per_1000_records_usd,provider_cost_per_1000_records_usd,match_rate_pct,negative_margin_jobs,negative_margin_job_share_pct
+Enterprise,418,12761594,11243396.4,1004470.75,597399.7,11631.75,395439.14,39.4,78.71,46.81,88.1,37,8.9
+Growth,905,5262437,4579090.1,685999.86,316390.13,5052.88,364556.72,53.1,130.36,60.12,87.0,13,1.4
+Starter,1077,1113898,969152.3,185976.08,66830.2,1379.45,117766.52,63.3,166.96,60.0,87.0,2,0.2

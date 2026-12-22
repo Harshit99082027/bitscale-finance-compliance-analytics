@@ -1,0 +1,17 @@
+obligation,category,owner,occurrences,avg_late_probability_pct,avg_risk_score,total_expected_cost_inr,total_cash_linked_inr
+Income tax return,Direct tax,Finance,1,16.2,37.3,810.0,0
+Advance tax instalment,Direct tax,Finance,4,13.4,32.0,10143.79,9600000
+Statutory audit completion,Audit,Finance,1,14.4,31.5,0.0,0
+ROC financial statements (AOC-4),Corporate,Company Secretary,1,25.2,30.3,412.7,0
+GST GSTR-3B and tax payment,Indirect tax,Finance,12,9.1,27.0,12237.92,22200000
+Tax audit report,Direct tax,Finance,1,19.8,26.9,0.0,0
+ROC annual return (MGT-7),Corporate,Company Secretary,1,14.0,25.3,91.39,0
+TDS return (24Q/26Q),Direct tax,Finance,3,15.2,23.8,1103.22,0
+MSME vendor payment review,Finance ops,Finance,12,25.4,21.3,14038.11,11400000
+FEMA and FDI reporting check,Corporate,Company Secretary,4,24.2,14.9,0.0,0
+TDS payment (challan),Direct tax,Finance,12,9.1,12.4,3445.3100000000004,7680000
+Board meeting and minutes,Corporate,Company Secretary,4,13.4,11.0,0.0,0
+GST GSTR-1,Indirect tax,Finance,12,10.9,10.4,736.43,0
+PF contribution (ECR),Payroll,HR and Finance,12,7.2,8.8,2046.16,5040000
+ESI contribution,Payroll,HR and Finance,12,7.2,6.0,399.0,1020000
+Professional tax,Payroll,HR and Finance,12,5.4,3.7,92.23,336000

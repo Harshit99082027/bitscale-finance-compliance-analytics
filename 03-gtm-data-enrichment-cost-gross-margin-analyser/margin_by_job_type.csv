@@ -1,0 +1,6 @@
+job_type,jobs,records,matched_records,revenue_usd,provider_cost_usd,infra_cost_usd,gross_profit_usd,gross_margin_pct,revenue_per_1000_records_usd,provider_cost_per_1000_records_usd,match_rate_pct,negative_margin_jobs,negative_margin_job_share_pct
+Phone enrichment,346,2542028,1886649.3,580377.27,499636.36,2408.93,78331.9,13.5,228.31,196.55,74.2,44,12.7
+Intent signal,253,1984603,1552933.0,279249.18,201139.45,1874.66,76235.06,27.3,140.71,101.35,78.2,8,3.2
+Email finding,703,6061553,5289286.6,311624.07,119179.47,5701.5199999999995,186743.22,59.9,51.41,19.66,87.3,0,0.0
+Company enrichment,580,4028805,3651745.8,446924.11,132753.91,3828.88,310341.21,69.4,110.93,32.95,90.6,0,0.0
+Email verification,518,4520940,4411024.1,258272.06,27910.84,4250.09,226110.99,87.5,57.13,6.17,97.6,0,0.0

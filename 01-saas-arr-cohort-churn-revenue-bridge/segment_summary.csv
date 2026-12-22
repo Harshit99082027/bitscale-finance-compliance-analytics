@@ -1,0 +1,4 @@
+segment,customers_acquired,customers_active_dec2025,arr_dec2025_usd,share_of_arr_dec2025_pct,customers_churned_total,churned_arr_total_usd,early_churn_share_of_churned_customers_pct,avg_arr_active_dec2025_usd
+Enterprise,127,116,7595593.89,58.0,11,605653.36,54.5,65479.26
+Mid-Market,350,287,4206808.29,32.1,63,908012.93,27.0,14657.87
+SMB,730,451,1298412.53,9.9,279,765877.47,40.1,2878.96
