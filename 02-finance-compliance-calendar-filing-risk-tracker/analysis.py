@@ -157,6 +157,12 @@ saving = 0.40 * eligible.expected_penalty_and_interest_inr.sum()
 # Scenario: backup owner for Company Secretary items cuts their late prob by 30%
 cs = cal[cal.owner == "Company Secretary"]
 cs_saving = 0.30 * cs.expected_penalty_and_interest_inr.sum()
+# Scenario extension (simulated): pull half of September annual-item prep
+# (audit and tax) into July and August, smoothing the peak month.
+sep = cal[cal.period == peak_prep.period]
+sep_annual_prep_days = int(sep.loc[sep.frequency == "annual", "prep_days_needed"].sum())
+sep_prep_moved_days = 0.5 * sep_annual_prep_days
+sep_prep_after_smoothing_days = int(peak_prep.prep_days_total) - sep_prep_moved_days
 
 summary = pd.DataFrame([{
     "total_filings_12m": total_filings,
@@ -175,6 +181,9 @@ summary = pd.DataFrame([{
     "early_start_scenario_saving_inr": round(saving, 2),
     "early_start_scenario_saving_pct_of_expected": round(100 * saving / total_expected, 1),
     "backup_owner_scenario_saving_inr": round(cs_saving, 2),
+    "september_annual_prep_days": sep_annual_prep_days,
+    "september_prep_moved_earlier_days": sep_prep_moved_days,
+    "september_prep_after_smoothing_days": sep_prep_after_smoothing_days,
 }])
 summary.to_csv(OUT / "summary.csv", index=False)
 
@@ -209,6 +218,10 @@ All data in this project is SIMULATED with a fixed seed (seed {SEED}). It is not
 - One low-cost control moves the number materially in the simulation. Starting prep earlier on items needing 5 or more prep days, modelled as a 40% cut in their late probability, saves INR {saving:,.0f} of expected cost ({100*saving/total_expected:.1f}% of the total).
 - Company Secretary items tell a different story. They are {cs_filings} filings, {cs_high_medium} of them High or Medium risk, yet a backup owner modelled as a 30% cut in late probability saves only INR {cs_saving:,.0f} of expected penalty. The rupee penalty understates corporate filing risk, because the real cost is diligence findings, director exposure and investor questions. A tracker that only ranks by penalty would deprioritise exactly the filings a founder-led company can least afford to miss.
 - The point is not the exact saving. It is that filing risk is concentrated enough that named owners, backups and start dates beat generic reminders.
+
+## Scenario extension (simulated)
+
+- September annual items (statutory audit completion and tax audit report) need {sep_annual_prep_days} of the {int(peak_prep.prep_days_total)} September prep days. Pulling half of that annual prep into July and August moves {sep_prep_moved_days:.1f} prep days out of September and cuts the peak month to {sep_prep_after_smoothing_days:.1f} prep days, before any change to filing deadlines.
 
 ## What I would do next with real data
 

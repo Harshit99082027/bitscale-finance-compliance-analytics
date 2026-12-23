@@ -27,6 +27,10 @@ All data in this project is SIMULATED with a fixed seed (seed 7). It is not Bits
 - Company Secretary items tell a different story. They are 10 filings, 3 of them High or Medium risk, yet a backup owner modelled as a 30% cut in late probability saves only INR 151 of expected penalty. The rupee penalty understates corporate filing risk, because the real cost is diligence findings, director exposure and investor questions. A tracker that only ranks by penalty would deprioritise exactly the filings a founder-led company can least afford to miss.
 - The point is not the exact saving. It is that filing risk is concentrated enough that named owners, backups and start dates beat generic reminders.
 
+## Scenario extension (simulated)
+
+- September annual items (statutory audit completion and tax audit report) need 43 of the 76 September prep days. Pulling half of that annual prep into July and August moves 21.5 prep days out of September and cuts the peak month to 54.5 prep days, before any change to filing deadlines.
+
 ## What I would do next with real data
 
 - Replace simulated late probabilities with the actual filing history: planned date, filed date, delay days, penalty paid and root cause for each obligation.

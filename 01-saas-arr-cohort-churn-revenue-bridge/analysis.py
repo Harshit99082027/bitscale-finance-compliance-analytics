@@ -144,6 +144,12 @@ mid = seg[seg.segment == "Mid-Market"].iloc[0]
 # half of SMB churned ARR that churned early. Compute that ARR directly.
 smb_early_churn_arr = -df[(df.segment == "SMB") & (df.event == "churn") & (df.age_months <= 3)]["delta_arr_usd"].sum()
 quick_2025 = (new_2025 + exp_2025) / abs(con_2025 + chu_2025)
+# Scenario extensions (simulated): closing the mature-cohort 12-month NRR gap
+# to 100% and the revenue equivalence of one average Enterprise account.
+mature_start_arr = mature.starting_arr_usd.sum()
+mature_arr_12m = mature.arr_age_12m_usd.sum()
+nrr_gap_to_100_usd = mature_start_arr - mature_arr_12m
+enterprise_to_smb_avg_arr_ratio = ent.avg_arr_active_dec2025_usd / smb.avg_arr_active_dec2025_usd
 
 summary = pd.DataFrame([{
     "arr_dec2024_usd": arr_start_2025, "arr_dec2025_usd": arr_end_2025,
@@ -155,6 +161,11 @@ summary = pd.DataFrame([{
     "avg_nrr_6m_pct": round(nrr6, 1), "avg_nrr_12m_pct": round(nrr12, 1),
     "avg_logo_retention_12m_pct": round(logo12, 1),
     "smb_early_churn_arr_total_usd": round(smb_early_churn_arr, 2),
+    "mature_cohort_starting_arr_usd": round(mature_start_arr, 2),
+    "mature_cohort_arr_12m_usd": round(mature_arr_12m, 2),
+    "nrr_gap_to_100pct_usd": round(nrr_gap_to_100_usd, 2),
+    "enterprise_to_smb_avg_arr_ratio": round(enterprise_to_smb_avg_arr_ratio, 1),
+    "smb_early_churn_half_saved_usd": round(smb_early_churn_arr / 2, 2),
 }])
 summary.to_csv(OUT / "summary.csv", index=False)
 
@@ -181,6 +192,11 @@ All data in this project is SIMULATED with a fixed seed (seed {SEED}). It is not
 
 - {smb.early_churn_share_of_churned_customers_pct:.1f}% of churned SMB customers left within their first 3 months, and early SMB churn removed USD {smb_early_churn_arr:,.0f} of ARR across the simulated period. Saving half of that early churned ARR is worth roughly USD {smb_early_churn_arr/2:,.0f} of retained ARR before any expansion on those accounts.
 - The cheapest ARR in this simulated business is not a new logo. It is a month 1 to 3 SMB customer who reaches first value. That points finance and customer success at onboarding milestones and time to first value, not only at acquisition spend.
+
+## Scenario extensions (simulated)
+
+- Closing the mature-cohort gap to 100% net revenue retention at 12 months would retain USD {nrr_gap_to_100_usd:,.0f} more ARR across the {len(mature)} mature cohorts (starting ARR USD {mature_start_arr:,.0f} against USD {mature_arr_12m:,.0f} at 12 months), which is the prize for segment-level retention targets in the monthly close pack.
+- One average active Enterprise account at USD {ent.avg_arr_active_dec2025_usd:,.0f} equals {enterprise_to_smb_avg_arr_ratio:.1f} average active SMB accounts at USD {smb.avg_arr_active_dec2025_usd:,.0f}, so a revenue-weighted Enterprise save play protects far more ARR than a logo-count churn target.
 
 ## What I would do next with real data
 

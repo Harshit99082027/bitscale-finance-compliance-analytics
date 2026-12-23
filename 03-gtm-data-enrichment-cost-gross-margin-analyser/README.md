@@ -24,6 +24,7 @@ Run it with `python3 analysis.py`. It uses pandas and numpy and writes the CSV o
 - Job type matters more than plan discount. Phone enrichment runs at 13.5% gross margin with a 74.2% match rate and provider cost of USD 196.55 per 1,000 records. Email verification runs at 87.5% margin, 97.6% match rate and USD 6.17 per 1,000 records. By plan, Starter margin is 63.3%, Growth 53.1% and Enterprise 39.4%.
 - Cache and provider price move margin directly. Lifting cache hits by 10 percentage points of attempted records saves about USD 98,062, worth 5.23 points of gross margin. A 15% provider price rise costs about USD 147,093, or 7.84 margin points, with no change in customer price.
 
+- Scenario extensions (simulated): lifting Enterprise phone enrichment to its USD 0.0513 break-even is a 2.6% price rise on that cell and eliminates its USD 7,360 gross loss; moving 10% of attempted phone records to cache saves about USD 49,964, worth 2.66 points of blended gross margin.
 Full detail is in `findings.md`, with `simulated_enrichment_jobs.csv`, `margin_by_plan.csv`, `margin_by_job_type.csv`, `margin_by_plan_and_job_type.csv` and `summary.csv` as the computed outputs.
 
 ## How I would explain it in an interview

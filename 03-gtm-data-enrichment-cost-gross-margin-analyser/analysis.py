@@ -122,6 +122,14 @@ growth = by_plan[by_plan.plan == "Growth"].iloc[0]
 worst_credits = df[(df.plan == worst.plan) & (df.job_type == worst.job_type)].credits_charged.sum()
 worst_breakeven = (worst.provider_cost_usd + worst.infra_cost_usd) / worst_credits
 worst_price = PLANS[worst.plan]["price_per_credit"]
+# Scenario extensions (simulated): floor pricing on the worst cell and a
+# phone-specific cache lift, using the same cost-per-attempted method above.
+worst_cell_loss_usd = -worst.gross_profit_usd
+worst_price_rise_to_breakeven_pct = 100 * (worst_breakeven / worst_price - 1)
+phone_jobs = df[df.job_type == "Phone enrichment"]
+phone_cache_saving = (0.10 * phone_jobs.attempted_records
+                      * (phone_jobs.provider_cost_usd / phone_jobs.attempted_records)).sum()
+phone_cache_margin_gain_pts = 100 * phone_cache_saving / total_rev
 
 summary = pd.DataFrame([{
     "jobs_simulated": len(df), "records_processed": int(df.records.sum()),
@@ -136,6 +144,10 @@ summary = pd.DataFrame([{
     "worst_cell_margin_pct": worst.gross_margin_pct,
     "worst_cell_breakeven_price_per_credit_usd": round(worst_breakeven, 4),
     "worst_cell_current_price_per_credit_usd": worst_price,
+    "worst_cell_loss_eliminated_at_breakeven_usd": round(worst_cell_loss_usd, 2),
+    "worst_cell_price_rise_to_breakeven_pct": round(worst_price_rise_to_breakeven_pct, 1),
+    "phone_cache_plus10pts_saving_usd": round(phone_cache_saving, 2),
+    "phone_cache_plus10pts_margin_gain_pts": round(phone_cache_margin_gain_pts, 2),
 }])
 summary.to_csv(OUT / "summary.csv", index=False)
 
@@ -162,6 +174,11 @@ All data in this project is SIMULATED with a fixed seed (seed {SEED}). It is not
 
 - Lifting cache hits by 10 percentage points of attempted records saves about USD {cache_saving:,.0f} of provider cost in the simulation, worth {100*cache_saving/total_rev:.2f} points of gross margin. A 15% provider price rise costs about USD {provider_shock_cost:,.0f}, or {100*provider_shock_cost/total_rev:.2f} margin points, with no change in customer price.
 - For finance, cache rate and match rate belong in the same monthly pack as revenue. They are not only product metrics. They move gross margin directly, and a provider renegotiation or routing change shows up there before it shows up in churn.
+
+## Scenario extensions (simulated)
+
+- Raising Enterprise phone enrichment from USD {worst_price:.3f} to its USD {worst_breakeven:.4f} break-even per credit is a {worst_price_rise_to_breakeven_pct:.1f}% price rise on that cell and eliminates its USD {worst_cell_loss_usd:,.0f} gross loss, which is why a job-type floor price beats a blanket Enterprise discount.
+- Moving 10% of attempted phone enrichment records to cache saves about USD {phone_cache_saving:,.0f} of provider cost, worth {phone_cache_margin_gain_pts:.2f} points of blended gross margin, so phone cache coverage is a targeted margin lever, not only a product metric.
 
 ## What I would do next with real data
 

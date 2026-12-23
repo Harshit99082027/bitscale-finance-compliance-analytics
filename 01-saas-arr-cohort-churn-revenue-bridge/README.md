@@ -28,6 +28,7 @@ Run it with `python3 analysis.py`. It uses pandas and numpy and writes the CSV o
 - SMB supplied 730 of the customers acquired but only 9.9% of Dec 2025 ARR, at USD 2,879 average active ARR. Enterprise supplied 127 customers and 58.0% of ARR, at USD 65,479 on average. Counting churned logos overstates SMB risk and understates the revenue risk of one Enterprise loss.
 - 40.1% of churned SMB customers left within 3 months, removing USD 304,181 of ARR across the simulated period. The cheapest ARR in this business is an SMB customer who survives onboarding, not a new logo bought to replace one.
 
+- Scenario extensions (simulated): closing the mature-cohort gap to 100% net revenue retention at 12 months retains USD 343,261 more ARR across 24 mature cohorts, and one average active Enterprise account (USD 65,479) equals 22.7 average active SMB accounts (USD 2,879), so retention targets and save plays should be revenue weighted by segment.
 Full detail is in `findings.md`, with `arr_bridge_monthly.csv`, `cohort_retention.csv`, `segment_summary.csv` and `summary.csv` as the computed outputs.
 
 ## How I would explain it in an interview

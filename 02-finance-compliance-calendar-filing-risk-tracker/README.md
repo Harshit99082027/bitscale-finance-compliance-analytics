@@ -25,6 +25,7 @@ Run it with `python3 analysis.py`. It uses pandas and numpy and writes the CSV o
 - The top risk items are the income tax return (risk score 37.3), advance tax instalments (32.0, expected cost INR 10,144 across 4 instalments) and statutory audit completion (31.5). Starting prep earlier on items needing 5 or more prep days, modelled as a 40% cut in late probability, saves INR 9,920 or 21.8% of expected cost.
 - Company Secretary filings are 10 in number with 3 High or Medium risk, yet a backup owner saves only INR 151 of expected penalty in the model. Rupee penalty understates corporate filing risk, because the real cost is diligence findings, director exposure and investor questions.
 
+- Scenario extension (simulated): September annual items need 43 of its 76 prep days; pulling half of that annual prep into July and August moves 21.5 prep days out of September and cuts the peak month to 54.5 prep days.
 Full detail is in `findings.md`, with `compliance_calendar_simulated.csv`, `monthly_risk_summary.csv`, `risk_by_obligation.csv`, `risk_by_owner.csv` and `summary.csv` as the computed outputs.
 
 ## How I would explain it in an interview

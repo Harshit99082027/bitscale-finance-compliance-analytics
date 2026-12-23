@@ -22,6 +22,11 @@ All data in this project is SIMULATED with a fixed seed (seed 99). It is not Bit
 - Lifting cache hits by 10 percentage points of attempted records saves about USD 98,062 of provider cost in the simulation, worth 5.23 points of gross margin. A 15% provider price rise costs about USD 147,093, or 7.84 margin points, with no change in customer price.
 - For finance, cache rate and match rate belong in the same monthly pack as revenue. They are not only product metrics. They move gross margin directly, and a provider renegotiation or routing change shows up there before it shows up in churn.
 
+## Scenario extensions (simulated)
+
+- Raising Enterprise phone enrichment from USD 0.050 to its USD 0.0513 break-even per credit is a 2.6% price rise on that cell and eliminates its USD 7,360 gross loss, which is why a job-type floor price beats a blanket Enterprise discount.
+- Moving 10% of attempted phone enrichment records to cache saves about USD 49,964 of provider cost, worth 2.66 points of blended gross margin, so phone cache coverage is a targeted margin lever, not only a product metric.
+
 ## What I would do next with real data
 
 - Rebuild this at provider level: cost, match rate and recovery rate for each step of the waterfall, so routing can stop when the marginal cost per extra match exceeds the credit value.

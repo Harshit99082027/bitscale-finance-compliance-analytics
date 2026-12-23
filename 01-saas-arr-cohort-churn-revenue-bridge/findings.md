@@ -22,6 +22,11 @@ All data in this project is SIMULATED with a fixed seed (seed 42). It is not Bit
 - 40.1% of churned SMB customers left within their first 3 months, and early SMB churn removed USD 304,181 of ARR across the simulated period. Saving half of that early churned ARR is worth roughly USD 152,091 of retained ARR before any expansion on those accounts.
 - The cheapest ARR in this simulated business is not a new logo. It is a month 1 to 3 SMB customer who reaches first value. That points finance and customer success at onboarding milestones and time to first value, not only at acquisition spend.
 
+## Scenario extensions (simulated)
+
+- Closing the mature-cohort gap to 100% net revenue retention at 12 months would retain USD 343,261 more ARR across the 24 mature cohorts (starting ARR USD 8,052,522 against USD 7,709,261 at 12 months), which is the prize for segment-level retention targets in the monthly close pack.
+- One average active Enterprise account at USD 65,479 equals 22.7 average active SMB accounts at USD 2,879, so a revenue-weighted Enterprise save play protects far more ARR than a logo-count churn target.
+
 ## What I would do next with real data
 
 - Split net revenue retention and gross revenue retention by segment and by acquisition channel, because the blended cohort figure hides where expansion actually works.
